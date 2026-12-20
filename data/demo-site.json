@@ -1,0 +1,242 @@
+{
+  "format": "site-planner/1",
+  "name": "Demo: Hillside Logistics Yard (synthetic)",
+  "updatedAt": "2026-12-20T02:00:02.004Z",
+  "view": {
+    "center": [
+      11.596923,
+      43.06036
+    ],
+    "zoom": 14.6
+  },
+  "settings": {
+    "targetHeightM": 1.7,
+    "gridCellM": 10,
+    "kFactor": 1.3333333333333333,
+    "camerasPerAiServer": 10
+  },
+  "sensors": [
+    {
+      "id": "radar-nw",
+      "type": "radar",
+      "name": "Radar North-West",
+      "color": "#2f6fed",
+      "lon": 11.591876,
+      "lat": 43.061349,
+      "model": "SR500",
+      "mountHeightM": 5,
+      "azimuthDeg": 110,
+      "tiltDeg": 0
+    },
+    {
+      "id": "radar-se",
+      "type": "radar",
+      "name": "Radar South-East",
+      "color": "#e5793b",
+      "lon": 11.600862,
+      "lat": 43.057932,
+      "model": "SR500",
+      "mountHeightM": 5,
+      "azimuthDeg": 305,
+      "tiltDeg": 0
+    },
+    {
+      "id": "radar-ridge",
+      "type": "radar",
+      "name": "Radar Ridge",
+      "color": "#16a37f",
+      "lon": 11.595938,
+      "lat": 43.054964,
+      "model": "SR1000",
+      "mountHeightM": 6,
+      "azimuthDeg": 5,
+      "tiltDeg": 0
+    },
+    {
+      "id": "cam-gate",
+      "type": "camera",
+      "name": "Gate camera",
+      "color": "#9b5de5",
+      "lon": 11.601231,
+      "lat": 43.06027,
+      "mountHeightM": 8,
+      "azimuthDeg": 270,
+      "panWidthDeg": 360,
+      "rangeM": 350,
+      "tiltDownLimitDeg": 90,
+      "tiltUpLimitDeg": 20
+    }
+  ],
+  "buildings": [
+    {
+      "id": "bldg-warehouse",
+      "kind": "building",
+      "name": "Warehouse",
+      "heightM": 11,
+      "ring": [
+        [
+          11.595323,
+          43.05946
+        ],
+        [
+          11.597046,
+          43.05946
+        ],
+        [
+          11.597046,
+          43.06009
+        ],
+        [
+          11.595323,
+          43.06009
+        ]
+      ]
+    },
+    {
+      "id": "bldg-office",
+      "kind": "building",
+      "name": "Office",
+      "heightM": 9,
+      "ring": [
+        [
+          11.598523,
+          43.06054
+        ],
+        [
+          11.599138,
+          43.06054
+        ],
+        [
+          11.599138,
+          43.060989
+        ],
+        [
+          11.598523,
+          43.060989
+        ]
+      ]
+    },
+    {
+      "id": "bldg-store",
+      "kind": "building",
+      "name": "Cold store",
+      "heightM": 8,
+      "ring": [
+        [
+          11.593107,
+          43.061079
+        ],
+        [
+          11.594215,
+          43.061079
+        ],
+        [
+          11.594215,
+          43.061529
+        ],
+        [
+          11.593107,
+          43.061529
+        ]
+      ]
+    },
+    {
+      "id": "veg-wood",
+      "kind": "vegetation",
+      "name": "Oak wood",
+      "heightM": 14,
+      "ring": [
+        [
+          11.591876,
+          43.058471
+        ],
+        [
+          11.593353,
+          43.058291
+        ],
+        [
+          11.593846,
+          43.059191
+        ],
+        [
+          11.592615,
+          43.05964
+        ],
+        [
+          11.59163,
+          43.059281
+        ]
+      ]
+    }
+  ],
+  "fences": [
+    {
+      "id": "fence-perimeter",
+      "name": "Perimeter fence",
+      "heightM": 2.5,
+      "path": [
+        [
+          11.591138,
+          43.057932
+        ],
+        [
+          11.600985,
+          43.057662
+        ],
+        [
+          11.601354,
+          43.06036
+        ],
+        [
+          11.600739,
+          43.062338
+        ],
+        [
+          11.593107,
+          43.062518
+        ],
+        [
+          11.590892,
+          43.061079
+        ],
+        [
+          11.591138,
+          43.057932
+        ]
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yard",
+      "name": "Yard perimeter",
+      "ring": [
+        [
+          11.591138,
+          43.057932
+        ],
+        [
+          11.600985,
+          43.057662
+        ],
+        [
+          11.601354,
+          43.06036
+        ],
+        [
+          11.600739,
+          43.062338
+        ],
+        [
+          11.593107,
+          43.062518
+        ],
+        [
+          11.590892,
+          43.061079
+        ]
+      ],
+      "sensorIds": null
+    }
+  ]
+}

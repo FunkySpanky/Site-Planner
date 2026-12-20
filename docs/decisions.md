@@ -9,10 +9,13 @@ Full comparison with sources: [tech decisions doc](https://claude.ai/artifact/Te
 | Terrain | Terrain Tiles on AWS (Terrarium PNG, mostly SRTM ~30 m) | Mostly public domain sources, free public bucket | Global, already tiled, MapLibre reads it directly |
 | Terrain, later | Copernicus DEM GLO-30, self-hosted | Copernicus licence, free with source notice | More accurate; production path |
 | Basemap | OpenFreeMap (OpenStreetMap vector tiles) | Free, no key, self-hostable | Street and topo map |
-| Satellite | Sentinel-2 10 m, self-cut tiles for the demo area | Copernicus data, commercial use allowed with attribution | Only free commercial option. Sharper imagery is a company cost decision |
+| Satellite | Sentinel-2 10 m, self-cut tiles for the demo area (not built yet) | Copernicus data, commercial use allowed with attribution | Only free commercial option. Sharper imagery is a company cost decision |
 | Ruled out | EOxCloudless, Esri, Google, Mapbox, Bing imagery | Paid or non-commercial | Breaks the free-only rule |
 | Calculation | In the browser (Web Worker), pure engine module | Our code | Interactive, no server |
 | Coordinates | WGS84 for the map; local metric tangent plane per site for math | | Works worldwide (ITM only works in Israel) |
-| Import | GeoJSON, KML (togeojson); DXF as a stretch goal | Open source | Parsing is independent of the map library |
+| Import | GeoJSON, KML/KMZ (togeojson 7.1.4, BSD-2); DXF as a stretch goal | Open source | Parsing is independent of the map library |
+| Map library version | MapLibre GL JS 6.23.0, vendored | BSD-3 | See `vendor/README.md` |
 | Storage | JSON site file (download/upload) + browser autosave | | No server for the POC |
 | Hosting | Static files, no build step; runs locally for the presentation | | Any static host works later |
+
+| Demo site | Invented yard on farmland near San Quirico d'Orcia, Tuscany | Public map data only | Rolling hills show terrain shadows clearly; not a security site |
