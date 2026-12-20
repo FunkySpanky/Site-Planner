@@ -14,12 +14,10 @@ This is a proof of concept built so the company can assess the idea before commi
 
 ## Run it
 
-No install or build. Serve the folder with any static web server and open it in a browser, for example:
+No install or build. Serve the folder with any static web server and open it in a browser.
 
-```
-python3 -m http.server 8000
-# then open http://localhost:8000
-```
+- **Windows**: double-click `start.cmd`. It uses PowerShell, which ships with Windows, and opens the browser. Keep its window open while you use the app.
+- **macOS / Linux**: run `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
 
 (Opening `index.html` directly from disk does not work, because browsers block ES modules on `file://`.)
 
