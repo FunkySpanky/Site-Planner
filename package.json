@@ -1,0 +1,13 @@
+{
+  "name": "site-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POC: 2D/3D terrain-aware planning tool for radar and PTZ camera layout",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
