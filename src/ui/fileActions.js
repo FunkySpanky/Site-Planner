@@ -1,36 +1,12 @@
-// Top bar: site name, status, 2D/3D switch, file actions. Also the import and new-site dialogs.
+// File actions from the Site section: new, open, save, import, demo. Also their dialogs.
 
-import { store, on, setUi, updateSite } from '../state.js';
+import { store } from '../state.js';
 import { map, flyToSite } from '../map/mapView.js';
 import { downloadSite, openSiteFile, newSite, readShapes, addShapes } from '../io/siteFile.js';
 import { loadDemoSite } from '../demo.js';
 import { $, esc, toast } from './dom.js';
 
-export function startTopbar() {
-  const name = $('#siteName');
-  name.addEventListener('input', () => updateSite((s) => { s.name = name.value || 'Untitled site'; }));
-  on('site', () => { if (document.activeElement !== name) name.value = store.site.name; });
-  name.value = store.site.name;
-
-  on('ui', renderStatus);
-  renderStatus();
-
-  document.querySelector('.segmented').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-view]');
-    if (b) setUi({ view3d: b.dataset.view === '3d' });
-  });
-  on('ui', () => {
-    for (const b of document.querySelectorAll('.segmented [data-view]')) b.classList.toggle('is-active', (b.dataset.view === '3d') === store.ui.view3d);
-  });
-
-  document.querySelector('.top-actions').addEventListener('click', (e) => {
-    const act = e.target.closest('[data-action]')?.dataset.action;
-    if (act === 'save') save();
-    if (act === 'open') $('#openInput').click();
-    if (act === 'import') $('#importInput').click();
-    if (act === 'new') askNew();
-  });
-
+export function startFileActions() {
   $('#openInput').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     e.target.value = '';
@@ -54,11 +30,13 @@ export function startTopbar() {
   });
 }
 
-function renderStatus() {
-  const el = $('#status');
-  const s = store.ui.status;
-  el.textContent = s || 'Saved in this browser';
-  el.classList.toggle('is-busy', /…$/.test(s));
+/** Run one of the Site section's file actions. */
+export function fileAction(act) {
+  if (act === 'save') save();
+  if (act === 'open') $('#openInput').click();
+  if (act === 'import') $('#importInput').click();
+  if (act === 'new') askNew();
+  if (act === 'demo') askNew(true);
 }
 
 function save() {
@@ -67,12 +45,12 @@ function save() {
   toast('Site file downloaded');
 }
 
-function askNew() {
+function askNew(demoFirst = false) {
   const dlg = $('#importDialog');
   dlg.innerHTML = `<form method="dialog">
-    <div class="dialog-body"><h2 class="dialog-title">Start a new site?</h2>
+    <div class="dialog-body"><h2 class="dialog-title">${demoFirst ? 'Load the demo site?' : 'Start a new site?'}</h2>
       <div>The current site stays in your downloads only if you saved it. Start empty, or load the demo site.</div></div>
-    <div class="dialog-foot"><button class="btn" value="cancel">Cancel</button><button class="btn" value="demo">Load demo site</button><button class="btn-primary" value="new">New empty site</button></div>
+    <div class="dialog-foot"><button class="btn" value="cancel">Cancel</button>${demoFirst ? '<button class="btn" value="new">New empty site</button><button class="btn-primary" value="demo">Load demo site</button>' : '<button class="btn" value="demo">Load demo site</button><button class="btn-primary" value="new">New empty site</button>'}</div>
   </form>`;
   dlg.onclose = async () => {
     if (dlg.returnValue === 'new') { newSite(); toast('New site. Add a radar to start.'); }

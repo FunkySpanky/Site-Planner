@@ -1,4 +1,5 @@
 // GeoJSON for the site's own features (areas, buildings, fences, sensor ranges, 3D poles).
+// Trees and fence posts for 3D are in vegetation.js.
 
 import { RADAR_MODELS } from '../engine/sensors.js';
 import { sensorRangeM } from '../coverage.js';
@@ -37,31 +38,9 @@ export function fencesGeoJson(site, selection) {
   })));
 }
 
-/** Fences as thin wall polygons (0.6 m wide) so they can be extruded in 3D. */
-export function fenceWallsGeoJson(site) {
-  const features = [];
-  for (const f of site.fences) {
-    for (let i = 1; i < f.path.length; i++) {
-      const a = f.path[i - 1];
-      const b = f.path[i];
-      const latScale = M_PER_DEG_LAT;
-      const lonScale = M_PER_DEG_LAT * Math.cos((a[1] * Math.PI) / 180);
-      const dE = (b[0] - a[0]) * lonScale;
-      const dN = (b[1] - a[1]) * latScale;
-      const len = Math.hypot(dE, dN) || 1;
-      const half = 0.3;
-      const oE = (-dN / len) * half;
-      const oN = (dE / len) * half;
-      const ring = [offsetLngLat(a, oE, oN), offsetLngLat(b, oE, oN), offsetLngLat(b, -oE, -oN), offsetLngLat(a, -oE, -oN)];
-      features.push({ type: 'Feature', properties: { heightM: f.heightM }, geometry: { type: 'Polygon', coordinates: [closed(ring)] } });
-    }
-  }
-  return fc(features);
-}
-
-/** Nominal range sector of each sensor, as an outline (shown in 2D as "range only"). */
-export function rangesGeoJson(site) {
-  return fc(site.sensors.map((s) => {
+/** Nominal range sector of each sensor as an outline. With focusId, only that sensor. */
+export function rangesGeoJson(site, focusId = null) {
+  return fc(site.sensors.filter((s) => !focusId || s.id === focusId).map((s) => {
     const rangeM = sensorRangeM(s);
     const widthDeg = s.type === 'radar' ? RADAR_MODELS[s.model]?.hFovDeg ?? 120 : s.panWidthDeg ?? 360;
     const center = [s.lon, s.lat];
@@ -82,8 +61,8 @@ export function rangesGeoJson(site) {
 }
 
 /** A slim pole under each sensor, extruded to its mount height in 3D. */
-export function polesGeoJson(site) {
-  return fc(site.sensors.map((s) => {
+export function polesGeoJson(site, hiddenId = null) {
+  return fc(site.sensors.filter((s) => s.id !== hiddenId).map((s) => {
     const c = [s.lon, s.lat];
     const r = 0.6;
     const ring = [offsetLngLat(c, -r, -r), offsetLngLat(c, r, -r), offsetLngLat(c, r, r), offsetLngLat(c, -r, r)];

@@ -31,9 +31,10 @@ export const store = {
   ui: {
     view3d: false,
     tool: null, // null | 'place-radar' | 'place-camera' | 'draw-building' | 'draw-vegetation' | 'draw-fence' | 'draw-area' | 'probe' | 'aim'
-    panel: 'sensors',
-    layers: { coverage: true, blindPerSensor: false, notSeen: true, ranges: true, hillshade: true, beams: true },
-    status: '', // short text shown in the top bar (e.g. "Loading terrain…")
+    closedSections: [], // ids of collapsed sections in the site panel
+    layers: { coverage: true, colorBySensor: false, blindPerSensor: false, notSeen: true, ranges: true, hillshade: true, beams: true },
+    sensorView: null, // { sensorId, turnDeg } while looking out from a sensor in 3D
+    status: '', // short text shown under the site name (e.g. "Loading terrain…")
   },
   terrain: null, // { grid: TerrainGrid, frame } on the main thread
   results: null, // last worker result

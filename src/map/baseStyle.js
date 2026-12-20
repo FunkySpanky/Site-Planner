@@ -38,6 +38,16 @@ export function baseStyle() {
   return {
     version: 8,
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    // Sky and haze for 3D views that look toward the horizon.
+    sky: {
+      'sky-color': '#a9c4e0',
+      'horizon-color': '#e8eef3',
+      'fog-color': '#eef1f3',
+      'sky-horizon-blend': 0.6,
+      'horizon-fog-blend': 0.7,
+      'fog-ground-blend': 0.6,
+      'atmosphere-blend': 0,
+    },
     sources: {
       osm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: OSM_ATTRIBUTION },
       // Two DEM sources: MapLibre recommends separate sources for 3D terrain and hillshade.

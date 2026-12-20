@@ -6,7 +6,13 @@
 import { CELL, BLIND_STATUSES } from '../engine/viewshed.js';
 
 const PX = 4; // pixels per grid cell
-const NOT_SEEN_RGB = [229, 72, 77];
+
+// Two calm colors: pale for "seen", red for "not seen". A selected sensor (or the
+// "view from sensor" mode) switches to green and red, so its own view stands out.
+export const SEEN_ALL = '#dbe6f6';
+export const BLIND_ALL = '#e5484d';
+export const SEEN_FOCUS = '#3fbf7f';
+export const BLIND_FOCUS = '#e5484d';
 const BLIND = new Set(BLIND_STATUSES);
 
 function hexToRgb(hex) {
@@ -19,7 +25,7 @@ function hexToRgb(hex) {
  * @param {import('../engine/terrain.js').TerrainGrid} p.grid
  * @param {Map<string, Uint8Array>} p.viewsheds  sensorId -> CELL status per cell
  * @param {Array} p.sensors  stored sensors (for color and order)
- * @param {object} p.layers  { coverage, blindPerSensor, notSeen }
+ * @param {object} p.layers  { coverage, colorBySensor, blindPerSensor, notSeen }
  * @param {string|null} p.focusId  when set, only that sensor is drawn
  * @returns {HTMLCanvasElement}
  */
@@ -34,6 +40,10 @@ export function paintCoverage({ grid, viewsheds, sensors, layers, focusId }) {
 
   const shown = sensors.filter((s) => viewsheds.has(s.id) && (!focusId || s.id === focusId));
   const colors = shown.map((s) => hexToRgb(s.color));
+  const seenAll = hexToRgb(SEEN_ALL);
+  const blindAll = hexToRgb(BLIND_ALL);
+  const seenFocus = hexToRgb(SEEN_FOCUS);
+  const blindFocus = hexToRgb(BLIND_FOCUS);
   const statuses = shown.map((s) => viewsheds.get(s.id));
   const n = shown.length;
 
@@ -61,11 +71,12 @@ export function paintCoverage({ grid, viewsheds, sensors, layers, focusId }) {
       let fillAlpha = 0;
       let hatch = null;
       if (seenCount > 0 && layers.coverage) {
-        fill = colors[firstSeen];
-        fillAlpha = seenCount > 1 ? 120 : 92;
+        if (focusId) { fill = seenFocus; fillAlpha = 120; }
+        else if (layers.colorBySensor) { fill = colors[firstSeen]; fillAlpha = seenCount > 1 ? 120 : 92; }
+        else { fill = seenAll; fillAlpha = seenCount > 1 ? 165 : 125; }
       } else if (seenCount === 0 && layers.notSeen) {
-        fill = NOT_SEEN_RGB;
-        fillAlpha = focusId ? 80 : 88;
+        fill = focusId ? blindFocus : blindAll;
+        fillAlpha = focusId ? 115 : 95;
       }
       if (layers.blindPerSensor && firstBlind >= 0) hatch = colors[firstBlind];
 

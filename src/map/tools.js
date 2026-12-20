@@ -16,9 +16,9 @@ export const TOOL_HINTS = {
   'place-radar': 'Click the map to place the radar.',
   'place-camera': 'Click the map to place the camera.',
   'draw-building': 'Click to add corners. Double-click or press Enter to finish.',
-  'draw-vegetation': 'Click to outline the vegetation. Double-click or press Enter to finish.',
+  'draw-vegetation': 'Click to outline the trees or bushes. Double-click or press Enter to finish.',
   'draw-area': 'Click to outline the coverage area. Double-click or press Enter to finish.',
-  'draw-fence': 'Click to add fence points. Double-click or press Enter to finish.',
+  'draw-fence': 'Click along the fence line, one point per corner. Double-click or press Enter to finish.',
   probe: 'Click any point to see the height profile from the selected sensor.',
   aim: 'Click the point the beam center should aim at.',
 };
@@ -47,7 +47,7 @@ export function startTools() {
     }
   });
   // Hover cursor over selectable features.
-  for (const layer of ['building-fill', 'building-3d', 'fence-hit', 'area-fill']) {
+  for (const layer of ['building-fill', 'building-3d', 'veg-fill', 'fence-hit', 'area-fill']) {
     map.on('mouseenter', layer, () => { if (!store.ui.tool) map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', layer, () => { if (!store.ui.tool) map.getCanvas().style.cursor = ''; });
   }
@@ -107,7 +107,7 @@ function onKey(e) {
 
 export function deleteSelected() {
   const sel = store.selection;
-  if (!sel) return;
+  if (!sel || sel.kind === 'site') return;
   const listName = { sensor: 'sensors', building: 'buildings', fence: 'fences', area: 'areas' }[sel.kind];
   updateSite((site) => {
     site[listName] = site[listName].filter((x) => x.id !== sel.id);
@@ -119,7 +119,7 @@ export function deleteSelected() {
 function selectAt(point) {
   const pad = 4;
   const box = [[point.x - pad, point.y - pad], [point.x + pad, point.y + pad]];
-  const layers = ['fence-hit', 'building-3d', 'building-fill', 'area-fill'].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none');
+  const layers = ['fence-hit', 'building-3d', 'building-fill', 'veg-fill', 'area-fill'].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none');
   const hits = map.queryRenderedFeatures(box, { layers });
   const order = ['fence', 'building', 'area'];
   hits.sort((a, b) => order.indexOf(a.properties.kind) - order.indexOf(b.properties.kind));
@@ -140,7 +140,7 @@ function placeSensor(type, [lon, lat]) {
       });
     }
   });
-  setUi({ tool: null, panel: 'sensors' });
+  setUi({ tool: null });
   select({ kind: 'sensor', id });
 }
 
@@ -167,7 +167,7 @@ function finishDraft() {
       sel = { kind: 'building', id };
     }
   });
-  setUi({ tool: null, panel: tool === 'draw-area' ? 'areas' : tool === 'draw-fence' || tool.startsWith('draw-b') || tool === 'draw-vegetation' ? 'obstacles' : store.ui.panel });
+  setUi({ tool: null });
   select(sel);
 }
 

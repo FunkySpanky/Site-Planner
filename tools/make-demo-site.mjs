@@ -33,7 +33,7 @@ const site = {
     { id: 'fence-perimeter', name: 'Perimeter fence', heightM: 2.5, path: [...perimeter, perimeter[0]].map(([e, n]) => ll(e, n)) },
   ],
   areas: [
-    { id: 'area-yard', name: 'Yard perimeter', ring: perimeter.map(([e, n]) => ll(e, n)), sensorIds: null },
+    { id: 'area-yard', name: 'Protected yard', ring: perimeter.map(([e, n]) => ll(e, n)), sensorIds: null },
   ],
 };
 

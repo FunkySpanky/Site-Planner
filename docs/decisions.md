@@ -19,3 +19,6 @@ Full comparison with sources: [tech decisions doc](https://claude.ai/artifact/Te
 | Hosting | Static files, no build step; runs locally for the presentation | | Any static host works later |
 
 | Demo site | Invented yard on farmland near San Quirico d'Orcia, Tuscany | Public map data only | Rolling hills show terrain shadows clearly; not a security site |
+| Screen layout (v0.2) | Dark left site panel with collapsible sections, edit form docked at its bottom, square map buttons top left, layer list top right, "Current Site" box bottom left | Our code | Matches the layout existing customers already know, so the POC does not feel foreign. Written from scratch from screenshots of the layout only, no code or assets reused |
+| Vegetation in 3D | Trees (trunk + stacked crown rings) scattered inside the polygon, bushes under 3 m; MapLibre fill-extrusion | Our code | Display only. The engine still treats vegetation as a solid block of the set height |
+| View from sensor | MapLibre `calculateCameraOptionsFromTo` + `jumpTo` with camera elevation, 55° field of view | Our code | Shows one sensor's seen / not seen from its own position |

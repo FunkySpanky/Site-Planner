@@ -3,7 +3,8 @@
 import { kml as kmlToGeoJson } from '../../vendor/togeojson/togeojson.es.mjs';
 import { store, on, emptySite, replaceSite, updateSite, newId, nextName, nextSensorColor, SITE_FORMAT } from '../state.js';
 
-const AUTOSAVE_KEY = 'site-planner:autosave';
+// Bump the key when the demo site changes, so browsers pick up the new demo once.
+const AUTOSAVE_KEY = 'site-planner:autosave:v2';
 
 export function startAutosave() {
   let t = null;

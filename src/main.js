@@ -7,9 +7,10 @@ import { startSensorMarkers } from './map/sensorMarkers.js';
 import { startCoverage } from './coverage.js';
 import { startAutosave, loadAutosave } from './io/siteFile.js';
 import { loadDemoSite } from './demo.js';
-import { startTopbar } from './ui/topbar.js';
-import { startSidebar } from './ui/sidebar.js';
-import { startInspector } from './ui/inspector.js';
+import { startSensorView } from './map/sensorView.js';
+import { startFileActions } from './ui/fileActions.js';
+import { startPanel } from './ui/panel.js';
+import { startEditor } from './ui/editor.js';
 import { startOverlays } from './ui/overlays.js';
 
 async function boot() {
@@ -18,10 +19,11 @@ async function boot() {
   else await loadDemoSite().catch((err) => console.warn('Demo site not loaded', err));
 
   createMap(document.getElementById('map'));
-  startTopbar();
-  startSidebar();
-  startInspector();
+  startFileActions();
+  startPanel();
+  startEditor();
   startOverlays();
+  startSensorView();
   startAutosave();
 
   map.on('load', () => {

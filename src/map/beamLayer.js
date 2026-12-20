@@ -26,7 +26,7 @@ export function createBeamLayer(maplibregl) {
   let meshes = []; // [{ color: [r,g,b], tris: Float32Array, lines: Float32Array }]
   let sensors = [];
   let visible = false;
-  let focusId = null; // when set, only this radar's beam is drawn
+  let focusId = null; // only the selected radar's beam is drawn (none when no radar is selected)
 
   function compile(type, src) {
     const s = gl.createShader(type);
@@ -99,7 +99,7 @@ export function createBeamLayer(maplibregl) {
 
   function rebuild() {
     if (!map) return;
-    meshes = visible ? sensors.filter((s) => s.type === 'radar' && (!focusId || s.id === focusId)).map(buildMesh).filter(Boolean) : [];
+    meshes = visible ? sensors.filter((s) => s.type === 'radar' && s.id === focusId).map(buildMesh).filter(Boolean) : [];
     map.triggerRepaint();
   }
 
@@ -119,7 +119,7 @@ export function createBeamLayer(maplibregl) {
       uColor = gl.getUniformLocation(program, 'u_color');
       buffer = gl.createBuffer();
       // Terrain heights arrive with tiles; rebuild once they have.
-      map.on('idle', () => { if (visible && meshes.length < sensors.filter((x) => x.type === 'radar' && (!focusId || x.id === focusId)).length) rebuild(); });
+      map.on('idle', () => { if (visible && meshes.length < sensors.filter((x) => x.type === 'radar' && x.id === focusId).length) rebuild(); });
     },
     render(glContext, args) {
       if (!meshes.length) return;

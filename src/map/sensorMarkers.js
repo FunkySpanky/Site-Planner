@@ -16,6 +16,7 @@ const CAMERA_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none"
 export function startSensorMarkers() {
   on('site', sync);
   on('selection', sync);
+  on('ui', (patch) => { if (patch && 'sensorView' in patch) sync(); });
   map.on('rotate', updateArrows);
   sync();
 }
@@ -40,6 +41,8 @@ function sync() {
     m.el.querySelector('.sensor-label').textContent = s.name;
     m.el.querySelector('.sensor-glyph').innerHTML = s.type === 'radar' ? RADAR_ICON : CAMERA_ICON;
     m.el.classList.toggle('is-selected', selection?.kind === 'sensor' && selection.id === s.id);
+    // Hidden while the camera stands at this sensor ("view from sensor").
+    m.el.style.visibility = store.ui.sensorView?.sensorId === s.id ? 'hidden' : '';
     m.el.dataset.azimuth = s.azimuthDeg ?? 0;
     m.el.querySelector('.sensor-arrow').style.display = s.type === 'camera' && (s.panWidthDeg ?? 360) >= 360 ? 'none' : '';
   }
@@ -84,7 +87,7 @@ function updateArrows() {
 function syncAzimuthHandle() {
   const sel = store.selection;
   const s = sel?.kind === 'sensor' ? findItem('sensor', sel.id) : null;
-  const aimable = s && !(s.type === 'camera' && (s.panWidthDeg ?? 360) >= 360);
+  const aimable = s && !store.ui.sensorView && !(s.type === 'camera' && (s.panWidthDeg ?? 360) >= 360);
   if (!aimable) {
     azimuthHandle?.marker.remove();
     azimuthHandle = null;

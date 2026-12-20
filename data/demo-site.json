@@ -1,7 +1,7 @@
 {
   "format": "site-planner/1",
   "name": "Demo: Hillside Logistics Yard (synthetic)",
-  "updatedAt": "2026-12-20T02:00:02.004Z",
+  "updatedAt": "2026-12-20T06:46:59.609Z",
   "view": {
     "center": [
       11.596923,
@@ -209,7 +209,7 @@
   "areas": [
     {
       "id": "area-yard",
-      "name": "Yard perimeter",
+      "name": "Protected yard",
       "ring": [
         [
           11.591138,
