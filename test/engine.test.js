@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {
   TerrainGrid, createObstacleSet, createLocalFrame, curvatureDropM, lineOfSight, heightProfile,
   classifyPoint, computeViewshed, sensorMetrics, combinedMetrics, perimeterCoverage, polygonMask,
-  CELL, BLOCKER, tiltToTargetDeg, tiltRecommended, aiServersNeeded, samplePolyline, angleDiffDeg, azimuthDeg,
+  CELL, BLOCKER, perimeterCoverageExact, tiltToTargetDeg, tiltRecommended, aiServersNeeded, samplePolyline, angleDiffDeg, azimuthDeg,
 } from '../src/engine/index.js';
 
 const close = (actual, expected, tol, msg) =>
@@ -246,4 +246,16 @@ test('perimeter coverage: line partly in a fence shadow', () => {
   close(p.lengthM, 150, 1e-9);
   close(p.coveragePct, 33.3, 5);
   close(p.uncoveredM, 100, 8);
+});
+
+test('perimeter on a fence line: exact sampling counts the fence line itself as seen', () => {
+  // Square yard with a 2.5 m fence along its edge, radar 5 m high in the middle facing north.
+  // Every point on the north fence line is in range, in sector and not behind anything
+  // (fences within 0.5 m of the target are ignored), so the north side is 100% seen.
+  const terrain = flatTerrain(300, 10);
+  const north = [{ e: -60, n: 100 }, { e: 60, n: 100 }];
+  const obstacles = createObstacleSet({ fences: [{ id: 'f', path: north, heightM: 2.5 }] });
+  const sensor = { id: 'r', type: 'radar', model: 'SR250', e: 0, n: 0, mountHeightM: 5, azimuthDeg: 0 };
+  const exact = perimeterCoverageExact({ terrain, obstacles, sensors: [sensor], perimeterPath: north, spacingM: 5 });
+  close(exact.coveragePct, 100, 1e-9);
 });

@@ -1,7 +1,7 @@
 // Coverage numbers: per sensor, combined, per coverage area, and along a perimeter.
 
 import { pointInPolygon, polylineLengthM, samplePolyline } from './geometry.js';
-import { CELL } from './viewshed.js';
+import { CELL, classifyPoint } from './viewshed.js';
 
 export const M2_PER_DUNAM = 1000;
 
@@ -103,6 +103,22 @@ export function perimeterCoverage(terrain, viewsheds, perimeterPath, spacingM = 
   for (const p of samples) {
     const idx = terrain.indexAt(p.e, p.n);
     if (idx >= 0 && seenCount[idx] > 0) seen++;
+  }
+  const lengthM = polylineLengthM(perimeterPath);
+  const pct = samples.length ? (100 * seen) / samples.length : 0;
+  return { lengthM, coveragePct: pct, uncoveredM: (lengthM * (100 - pct)) / 100 };
+}
+
+/**
+ * Share of a perimeter line that at least one sensor sees, testing each sample point exactly
+ * (not via its grid cell). Use this when a fence runs along the perimeter: a cell-based lookup
+ * would land up to half a cell to either side of the fence and wrongly count it as hidden.
+ */
+export function perimeterCoverageExact({ terrain, obstacles, sensors, perimeterPath, spacingM = terrain.cellSizeM, targetHeightM, kFactor }) {
+  const samples = samplePolyline(perimeterPath, spacingM);
+  let seen = 0;
+  for (const point of samples) {
+    if (sensors.some((sensor) => classifyPoint({ terrain, obstacles, sensor, point, targetHeightM, kFactor }) === CELL.VISIBLE)) seen++;
   }
   const lengthM = polylineLengthM(perimeterPath);
   const pct = samples.length ? (100 * seen) / samples.length : 0;

@@ -41,6 +41,6 @@ Checked in this order; the first that applies is the cell's status.
 - `computeViewshed` → `{ sensorId, status: Uint8Array }`, one `CELL` value per terrain cell.
 - `sensorMetrics` → in-range, visible and blind area in dunams, coverage %, blind area by reason.
 - `combinedMetrics` → union coverage and dead area for a coverage polygon, or for everywhere any sensor reaches.
-- `perimeterCoverage` → share of a perimeter line seen by at least one sensor.
+- `perimeterCoverageExact` → share of a perimeter line seen by at least one sensor, testing each sample point exactly. The app uses this, because the perimeter often runs along a fence. `perimeterCoverage` is the faster cell-based version.
 - `heightProfile` → ground, apparent ground (with bulge), ray, obstacle crossings and the first blocker, for the cross-section view.
 - `tiltToTargetDeg` → tilt in degrees below the horizon that aims the beam center at a point.
